@@ -9,15 +9,8 @@
 * 사용하는 쿼리
   * 쿼리 메서드
   * JPQL
-```java
-@Query("select b from Board b where b.title like concat('%', :keyword, '%')")
-Page <Board> findKeyword(String keyword, Pageable pageable);
-```
   * Native Query
-```
-@Query(value = "select now()", nativeQuery=true)
-String getTime();
-```
+  * Querydsl
 
 * 쿼리 성능 저하 문제
   * N+1 해결
