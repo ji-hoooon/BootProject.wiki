@@ -6,6 +6,19 @@
   * 인스턴스명 : 클래스명의 맨 앞자리만 소문자
   * DB의 테이블명 및 필드명 : snake_case 
 
+* 사용하는 쿼리
+  * 쿼리 메서드
+  * JPQL
+```java
+@Query("select b from Board b where b.title like concat('%', :keyword, '%')")
+Page <Board> findKeyword(String keyword, Pageable pageable);
+```
+  * Native Query
+```
+@Query(value = "select now()", nativeQuery=true)
+String getTime();
+```
+
 * 쿼리 성능 저하 문제
   * N+1 해결
 : fetch join 이용
